@@ -8,8 +8,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class HelloWorldController {
     @GetMapping("/hello")
-    public String hello(){
-        return "Hello World!";
+    public String hello(@RequestParam(name = "name") String name) {
+        return "반갑습니다 " + name + "님";
     }
     @GetMapping("/student")
     public Student getStudent(@RequestParam("firstName") String firstName, @RequestParam("lastName")String lastName) {
@@ -20,3 +20,5 @@ public class HelloWorldController {
         return new Student(firstName, lastName);
     }
 }
+
+
